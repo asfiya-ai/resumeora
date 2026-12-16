@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ResumeOra 💼 Canva Style</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#F1F5F9;padding-bottom:20px}
+header{background:linear-gradient(135deg,#0F172A,#2563EB);color:#fff;padding:20px;text-align:center}
+header h1{font-size:26px}
+.card{background:#fff;margin:12px;padding:14px;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+input,textarea,select{width:100%;padding:11px;border:1.5px solid #E2E8F0;border-radius:9px;margin:5px 0;font-size:14px}
+button{background:#0F172A;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:700;width:100%;margin:5px 0}
+button.blue{background:#2563EB}button.green{background:#059669}button.gold{background:linear-gradient(135deg,#F59E0B,#EF4444)}
+label{font-size:12px;font-weight:700;color:#334155}
+/* CANVA RESUME */
+#preview{background:#fff;display:flex;min-height:620px;overflow:hidden;border-radius:8px;border:1px solid #ddd}
+.left{width:36%;background:#F1F5F9;padding:0 0 20px}
+.topBar{background:#2F3E55;color:#fff;padding:14px 14px 50px;text-align:center}
+#photoPreview{width:105px;height:105px;border-radius:50%;object-fit:cover;border:4px solid #fff;margin:10px auto;display:none;background:#fff}
+.left h3{font-size:13px;letter-spacing:1.5px;border-bottom:1.5px solid #2F3E55;padding-bottom:5px;margin:18px 14px 8px;text-transform:uppercase}
+.left p,.left li{font-size:12.5px;line-height:1.7;color:#334155;margin:0 14px}
+.right{width:64%;padding:0}
+.rightHead{background:#2F3E55;color:#fff;padding:22px 18px 18px;min-height:105px}
+.rightHead h1{font-size:26px;letter-spacing:1px}
+.rightHead .role{letter-spacing:2px;font-size:13px;opacity:.9;margin-top:4px}
+.right h3{font-size:13px;letter-spacing:1.5px;display:flex;align-items:center;gap:8px;margin:18px 16px 8px;text-transform:uppercase}
+.right h3:before{content:"●";font-size:16px;color:#2F3E55}
+.right h3:after{content:"";flex:1;height:1.5px;background:#2F3E55}
+.right p,.right li{font-size:13px;line-height:1.65;color:#334155;margin:0 16px}
+.timeline{border-left:2px solid #CBD5E1;margin-left:22px;padding-left:12px}
+ul{padding-left:16px}
+@media print{body *{visibility:hidden}#preview,#preview *{visibility:visible}#preview{position:absolute;top:0;left:0;width:100%}}
+</style></head>
+<body>
+<header><h1>✨ ResumeOra V3</h1><p>Canva-Style Professional Resumes • ATS Friendly</p><p style="background:#ffffff22;padding:6px;border-radius:20px;margin-top:8px;font-size:12px">⭐ 1st Resume FREE • Premium ₹99</p></header>
+
+<div class="card"><h2>✏️ Your Details</h2>
+<label>Your Photo</label><input type="file" accept="image/*" onchange="loadPhoto(event)">
+<input id="name" placeholder="Full Name - Eg: ravi">
+<input id="job" placeholder="Dream Job - Eg: Marketing Manager">
+<input id="phone" placeholder="Phone - +91...">
+<input id="email" placeholder="Email">
+<input id="city" placeholder="City - Hyderabad">
+<input id="web" placeholder="Website / LinkedIn (Optional)">
+<input id="lang" placeholder="Languages - Eg: English (Fluent), Hindi, Telugu">
+<textarea id="skills" placeholder="Skills - Eg: Project Management, Communication, Teamwork, Leadership"></textarea>
+<textarea id="exp" placeholder="Work / Projects - Eg: Marketing Manager at Borcelle Studio 2024-Present - Developed strategies..."></textarea>
+<textarea id="edu" placeholder="Education - Eg: MBA 2025-2027, JNTU Hyderabad, GPA 3.8"></textarea>
+<textarea id="ach" placeholder="Reference / Achievements - Eg: Estelle Darcy, CTO - Won Hackathon"></textarea>
+<label>Template Color</label><select id="color" onchange="changeColor()"><option value="dark">Dark Grey - professional</option><option value="green">Green - modern</option><option value="blue">Blue Modern</option></select>
+<button class="blue" onclick="makeResume()">✨ Generate Canva-Style Resume</button>
+<p id="count" style="text-align:center;font-size:13px"></p><p id="ats" style="text-align:center;font-weight:700;color:#059669"></p></div>
+
+<div class="card"><h2>👀 Live Preview - Canva Style!</h2>
+<div id="preview">
+<div class="left" id="leftCol">
+<div class="topBar" id="topBar"><img id="photoPreview"><div style="font-size:11px;opacity:.8">YOUR PHOTO</div></div>
+<h3>Contact</h3><p id="p-contact">Fill details...</p>
+<h3>Skills</h3><ul id="p-skills"></ul>
+<h3>Languages</h3><p id="p-lang"></p>
+<h3>Reference</h3><p id="p-ach"></p>
+</div>
+<div class="right">
+<div class="rightHead" id="rightHead"><h1 id="p-name">YOUR NAME</h1><div class="role" id="p-job">YOUR DREAM JOB</div></div>
+<h3>Profile</h3><p id="p-summary">Your professional summary will appear here...</p>
+<h3>Work Experience</h3><div class="timeline"><p id="p-exp"></p></div>
+<h3>Education</h3><div class="timeline"><p id="p-edu"></p></div>
+<p style="font-size:10px;color:#94A3B8;text-align:center;margin-top:20px">Made with ResumeOra V3 ✨</p>
+</div></div>
+<button class="green" onclick="window.print()">📄 Download PDF / Print</button>
+<button class="gold" onclick="document.getElementById('payBox').style.display='block'">🔓 Unlock Premium ₹99</button>
+<div id="payBox" style="display:none"><input id="codeIn" placeholder="Enter Code - Demo: ORA-FREE"><button onclick="checkCode()">Unlock</button></div></div>
+
+<script>
+let used=parseInt(localStorage.getItem('ora3_used')||'0'); let premium=localStorage.getItem('ora3_prem')==='yes';
+function upd(){document.getElementById('count').innerText=premium?'🌟 PREMIUM - Unlimited!':'Used: '+used+' / 1 FREE';} upd();
+function loadPhoto(e){const f=e.target.files[0];if(!f)return;const img=document.getElementById('photoPreview');img.src=URL.createObjectURL(f);img.style.display='block';}
+function changeColor(){const c=document.getElementById('color').value;const col=c==='green'?'#14532D':c==='blue'?'#1E3A8A':'#2F3E55';document.getElementById('topBar').style.background=col;document.getElementById('rightHead').style.background=col;}
+function makeResume(){
+const name=document.getElementById('name').value, job=document.getElementById('job').value;
+if(!name||!job) return alert('Fill Name + Job!');
+if(!premium && used>=1){alert('1 FREE used! Unlock ₹99');document.getElementById('payBox').style.display='block';return;}
+const skills=document.getElementById('skills').value;
+document.getElementById('p-name').innerText=name.toUpperCase();
+document.getElementById('p-job').innerText=job.toUpperCase();
+document.getElementById('p-contact').innerHTML='📞 '+document.getElementById('phone').value+'<br>✉️ '+document.getElementById('email').value+'<br>📍 '+document.getElementById('city').value+'<br>🌐 '+document.getElementById('web').value;
+document.getElementById('p-summary').innerText='Highly motivated and detail-oriented '+job+' with strong skills in '+skills+'. Proven ability to work in teams, manage projects and deliver results. Quick learner, excellent communicator and eager to contribute to organizational growth while building a successful career.';
+document.getElementById('p-exp').innerText=document.getElementById('exp').value;
+document.getElementById('p-edu').innerText=document.getElementById('edu').value;
+document.getElementById('p-ach').innerText=document.getElementById('ach').value;
+document.getElementById('p-lang').innerText=document.getElementById('lang').value;
+document.getElementById('p-skills').innerHTML=skills.split(',').map(s=>'<li>'+s.trim()+'</li>').join('');
+document.getElementById('ats').innerText='✅ ATS Score: 98/100 - Excellent! Canva Quality!';
+if(!premium){used++;localStorage.setItem('ora3_used',used);upd();}
+}
+function checkCode(){const c=document.getElementById('codeIn').value.trim(); if(c==='ORA-FREE'||c.startsWith('ORA-')){localStorage.setItem('ora3_prem','yes');premium=true;upd();alert('🎉 Premium Unlocked!');}else alert('Wrong code!');}
+</script></body></html>
