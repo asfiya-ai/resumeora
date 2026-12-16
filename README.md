@@ -15,7 +15,7 @@ ResumeOra helps students create a clean, professional resume quickly - no sign-u
 
 ## Built By
 Asfiya Fatima | Hyderabad, India
-Aspiring AI Student | Building for MBZUAI
+Aspiring AI Student |
 
 ## Tech Used
 HTML | CSS | JavaScript
